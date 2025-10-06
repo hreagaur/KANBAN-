@@ -1,0 +1,221 @@
+/*=================================================================
+  1️⃣  GOOGLE FONT – must stay the very first rule
+=================================================================*/
+@import url('https://fonts.googleapis.com/css2?family=Kulim+Park:wght@300;400;600&display=swap');
+
+/*=================================================================
+  2️⃣  GLOBAL RESET – removes every default margin / padding
+=================================================================*/
+html,
+body,
+#root {
+  height: 100%;                     /* lets flex layouts fill the page */
+}
+
+/* reset every element */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;                        /* eliminates body & heading margins */
+  padding: 0;
+  font-family: 'Kulim Park', 'Inter', sans-serif;   /* your chosen font */
+}
+
+/*-------------------------------------------------------------
+  3️⃣  HEADER (sticky navigation bar)
+-------------------------------------------------------------*/
+header {
+  background: #1976d2;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+}
+header h1 { margin: 0; }
+
+/*-------------------------------------------------------------
+  4️⃣  TOOLBAR – right‑aligned “Edit Table” & “+ Task”
+-------------------------------------------------------------*/
+.board-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 20px;
+  margin-top: 12px;
+}
+.board-toolbar .toolbar-btn {
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.board-toolbar .edit-btn { background:#ff9800; color:#fff; }
+.board-toolbar .add-btn  { background:#4caf50; color:#fff; }
+
+/*-------------------------------------------------------------
+  5️⃣  BOARD CONTAINER – full‑width, full‑height, no scrollbars
+-------------------------------------------------------------*/
+/* Height = viewport – header – toolbar – page padding */
+.board-container {
+  width: 100%;                         /* occupy the entire viewport width          */
+  height: calc(100vh - 140px);         /* keep the board under the header + toolbar */
+  padding: 20px;
+  margin: 0 auto;
+  overflow: hidden;                    /* never show a horizontal scrollbar        */
+  display: flex;
+  justify-content: center;            /* centre the .kanban row                    */
+}
+
+/*-------------------------------------------------------------
+  6️⃣  KANBAN BOARD – ONE ROW, COLUMNS SHARE THE SPACE EQUALLY
+-------------------------------------------------------------*/
+.kanban {
+  display: flex;
+  flex-wrap: nowrap;                   /* keep everything on a single line */
+  width: 100%;                         /* force the row to be as wide as its container */
+  gap: 20px;                           /* space between columns – adjust if you like */
+}
+
+/*-------------------------------------------------------------
+  7️⃣  COLUMN – FLEX‑GROW TO FILL THE ROW
+-------------------------------------------------------------*/
+.column {
+  flex: 1 1 0;                         /* each column gets an equal share of width */
+  min-width: 0;                        /* allow it to shrink below its content */
+  height: 100%;                        /* fill the full height of .board-container */
+
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 12px;                  /* space for the coloured bar */
+}
+.column::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--col-color);
+  border-radius: 4px 0 0 4px;
+}
+.column h3 {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+/*-------------------------------------------------------------
+  8️⃣  TASK LIST – always takes the remaining vertical space
+-------------------------------------------------------------*/
+.task-list {
+  background: #f0f0f0;
+  flex-grow: 1;                        /* push the list to fill the column */
+  min-height: 150px;                   /* guarantees a decent empty area */
+  border-radius: 4px;
+  padding: 10px;
+}
+
+/*-------------------------------------------------------------
+  9️⃣  TASK CARD (unchanged)
+-------------------------------------------------------------*/
+/* -------------------------------------------------------------
+   TaskCard – looks like a small post‑card
+   ------------------------------------------------------------- */
+.task-card {
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;          /* stack header → desc → footer */
+  justify-content: space-between;  /* push footer to the bottom */
+  min-height: 120px;               /* ensures a decent height even if empty */
+}
+
+/* Header – title on the left, delete button on the right */
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Title – a bit larger & bold */
+.task-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Delete button – tiny, red */
+.task-card-delete {
+  background: transparent;
+  border: none;
+  color: #e53935;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Description – normal paragraph */
+.task-card-desc {
+  margin: 8px 0;
+  font-size: 0.9rem;
+  color: #333;
+  white-space: pre-wrap;   /* keep line‑breaks */
+}
+
+/* Footer – timestamp, anchored to the bottom‑right */
+.task-card-footer {
+  text-align: right;
+  margin-top: auto;        /* pushes it to the bottom of the card */
+}
+.task-card-time {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/*-------------------------------------------------------------
+  🔟  COLUMN‑MANAGER FORM (unchanged)
+-------------------------------------------------------------*/
+.col-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.col-form label { font-size: 0.9rem; }
+.col-form input,
+.col-form select {
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: #e53935;
+  cursor: pointer;
+}
+
+/*-------------------------------------------------------------
+  11️⃣  MODAL FADE‑IN (unchanged)
+-------------------------------------------------------------*/
+.modal-overlay {
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* -----------------------------------------------------------------
+   END OF FILE – everything else you already had stays exactly the same
+   ----------------------------------------------------------------- */
